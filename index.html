@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Lo que despertó | Los archivos perdidos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div id="intro" class="intro">
+    <div class="intro-content">
+      <span class="eyebrow">ARCHIVO CONFIDENCIAL</span>
+      <h1 class="cinematic-title">
+  <img src="assets/titulo-sangre.png"
+       alt="Lo que despertó"
+       style="width:100%; height:auto; display:block;">
+</h1>
+      <p class="subtitle">THE LOST FILES</p>
+      <p>Hay cosas que nunca debieron despertar.</p>
+      <div class="preferences">
+        <label>
+          <input type="checkbox" id="sound">
+          Activar sonido ambiental
+        </label>
+        <label>
+          <input type="checkbox" id="scares">
+          Activar sustos
+        </label>
+      </div>
+      <button id="enter" class="primary">
+        ACCEDER A LOS ARCHIVOS
+      </button>
+      <small>Experiencia ficticia de terror interactivo. Los modos Supervivencia y Pesadilla incluyen apariciones repentinas y sonidos opcionales.</small>
+    </div>
+  </div>
+
+  <header class="header">
+    <a href="#inicio" class="logo">
+      LQD<span> / LOST FILES</span>
+    </a>
+
+    <button id="menu-toggle" aria-label="Abrir navegación">
+      ☰
+    </button>
+
+    <nav id="navigation">
+      <a href="#inicio">Inicio</a>
+      <a href="#historia">Historia</a>
+      <a href="#personajes">Personajes</a>
+      <a href="#vigilancia">Vigilancia</a>
+      <a href="#huellas">Huellas</a>
+      <a href="#radio">Radio</a>
+      <a href="#archivo">Archivos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#desarrollo">Proyecto</a>
+      <a href="#accesibilidad">Accesibilidad</a>
+    </nav>
+
+    <div class="blood" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero">
+      <div class="fog"></div>
+      <div class="hero-content">
+        <span class="eyebrow">HOSPITAL SAN LUCAS</span>
+        <h1>LO QUE<br>DESPERTÓ</h1>
+        <p class="subtitle">THE LOST FILES</p>
+        <p>
+          No todos los monstruos nacen de la oscuridad.
+          Algunos despiertan en ella.
+        </p>
+        <a class="primary" href="#historia">
+          COMENZAR LA HISTORIA
+        </a>
+        <a class="secondary" href="#vigilancia">
+          ACCEDER A VIGILANCIA
+        </a>
+      </div>
+
+      <div class="hero-status">
+        <span class="status-dot"></span>
+        CONEXIÓN ESTABLECIDA
+      </div>
+    </section>
+
+    <section class="system-bar">
+      <span>ARCHIVOS RECUPERADOS</span>
+      <span>ESTADO: CONFIDENCIAL</span>
+      <span>PROYECTO UNAD / 2026</span>
+    </section>
+
+    <section id="historia" class="section">
+      <div class="section-heading">
+        <span class="eyebrow">01 / NARRATIVA</span>
+        <h2>Antes de que todo terminara</h2>
+        <p>
+          Explora la historia y la visión narrativa
+          de nuestro universo de supervivencia.
+        </p>
+      </div>
+
+      <div id="chapter-buttons" class="chapter-buttons">
+      </div>
+
+      <article id="chapter-scene" class="chapter-scene">
+        <div class="chapter-overlay">
+          <span id="chapter-number"></span>
+          <h3 id="chapter-title"></h3>
+          <p id="chapter-description"></p>
+          <blockquote id="chapter-quote"></blockquote>
+          <div class="chapter-controls">
+            <button id="chapter-prev">← Anterior</button>
+            <button id="chapter-next">Siguiente →</button>
+          </div>
+        </div>
+      </article>
+
+      <p class="disclaimer">
+        La narrativa ampliada representa la visión
+        conceptual del proyecto y no necesariamente
+        contenido implementado en la demo.
+      </p>
+    </section>
+
+    <section id="personajes" class="section dark-section">
+      <div class="section-heading">
+        <span class="eyebrow">02 / EXPEDIENTES HUMANOS</span>
+        <h2>Los que aún respiran</h2>
+        <p>
+          Cada superviviente guarda una historia.
+          Selecciona su expediente para descubrirla.
+        </p>
+      </div>
+
+      <div id="character-grid" class="character-grid">
+      </div>
+    </section>
+
+    <section id="vigilancia" class="section">
+      <div class="section-heading">
+        <span class="eyebrow">03 / SEGURIDAD INTERNA</span>
+        <h2>No estás a solas</h2>
+        <p>
+          Sistema de vigilancia recuperado.
+          Algunas cámaras presentan anomalías.
+        </p>
+      </div>
+
+      <div class="security-system">
+        <aside id="camera-buttons" class="camera-buttons">
+        </aside>
+
+        <div class="monitor">
+          <div class="monitor-header">
+            <span id="camera-label">CAM 01</span>
+            <span class="recording">● REC</span>
+            <span id="camera-clock">00:00:00</span>
+          </div>
+
+          <div id="camera-screen" class="camera-screen">
+            <img id="camera-image"
+                 src="assets/pasillo-1.png"
+                 alt="Imagen de vigilancia simulada">
+
+            <div class="scanlines"></div>
+            <div id="camera-static"></div>
+
+            <div id="signal-lost" hidden>
+              SEÑAL INTERRUMPIDA
+            </div>
+          </div>
+
+          <div class="monitor-controls">
+            <button id="night-vision">
+              Visión nocturna
+            </button>
+            <button id="flashlight">
+              Linterna
+            </button>
+            <button id="scan">
+              Analizar movimiento
+            </button>
+          </div>
+
+          <p id="camera-message" aria-live="polite">
+            Sistema operativo. Esperando instrucciones.
+          </p>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Recreación interactiva de vigilancia.
+        No corresponde a una transmisión en vivo.
+      </p>
+    </section>
+
+    <section id="huellas" class="section dark-section">
+      <div class="section-heading">
+        <span class="eyebrow">04 / SISTEMA DE DECISIONES</span>
+        <h2>HUELLAS</h2>
+        <p>
+          Sobrevivir no consiste únicamente en escapar.
+          También consiste en decidir quién eres.
+        </p>
+      </div>
+
+      <div class="decision-panel">
+        <div class="decision-stats">
+          <span>Empatía: <b id="empathy">0</b></span>
+          <span>Supervivencia: <b id="survival">0</b></span>
+          <span>Confianza: <b id="trust">0</b></span>
+        </div>
+
+        <span id="decision-number" class="eyebrow"></span>
+        <h3 id="decision-title"></h3>
+        <p id="decision-text"></p>
+
+        <div id="decision-options"></div>
+        <p id="decision-result" aria-live="polite"></p>
+
+        <button id="decision-next" hidden>
+          Continuar
+        </button>
+
+        <button id="decision-reset">
+          Reiniciar decisiones
+        </button>
+      </div>
+
+      <p class="disclaimer">
+        Prototipo web del sistema narrativo HUELLAS.
+      </p>
+    </section>
+
+    <section id="radio" class="section">
+      <div class="section-heading">
+        <span class="eyebrow">05 / COMUNICACIONES</span>
+        <h2>¿Alguien puede escucharme?</h2>
+        <p>
+          Una transmisión desconocida continúa
+          repitiéndose entre las interferencias.
+        </p>
+      </div>
+
+      <div class="radio-device">
+        <div class="radio-brand">
+          SAN LUCAS / EMERGENCY RECEIVER
+        </div>
+
+        <div class="radio-display">
+          <span id="frequency-display">88.0</span>
+          <small>MHz / FM</small>
+          <div id="radio-wave" class="radio-wave">
+          </div>
+        </div>
+
+        <label for="frequency">
+          Ajustar frecuencia
+        </label>
+
+        <input id="frequency"
+               type="range"
+               min="88"
+               max="108"
+               step="0.1"
+               value="88">
+
+        <div class="frequency-labels">
+          <span>88 MHz</span>
+          <span>98 MHz</span>
+          <span>108 MHz</span>
+        </div>
+
+        <button id="radio-search">
+          Buscar transmisión
+        </button>
+
+        <p id="radio-message" aria-live="polite">
+          Sin señal.
+        </p>
+
+        <div id="radio-transmission" hidden>
+          <span class="eyebrow">
+            TRANSMISIÓN RECUPERADA
+          </span>
+          <p id="transmission-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="archivo" class="section dark-section">
+      <div class="section-heading">
+        <span class="eyebrow">06 / ACCESO RESTRINGIDO</span>
+        <h2>Lo que intentaron ocultar</h2>
+        <p>
+          Los documentos del hospital pueden
+          contener respuestas sobre el incidente.
+        </p>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <span>● ● ●</span>
+          <span>SAN LUCAS DATABASE</span>
+        </div>
+
+        <div class="terminal-body">
+          <p>&gt; Sistema recuperado.</p>
+          <p>&gt; Identificación requerida.</p>
+          <p>&gt; Pista: nombre de la protagonista.</p>
+
+          <form id="unlock-form">
+            <label for="password">
+              Código de acceso
+            </label>
+            <input id="password"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="Introducir código">
+            <button type="submit">DESBLOQUEAR</button>
+          </form>
+
+          <p id="terminal-message" aria-live="polite"></p>
+
+          <div id="secret-files" hidden>
+            <h3>ARCHIVOS RECUPERADOS</h3>
+            <div id="dossier-grid" class="dossier-grid">
+            </div>
+
+            <form id="second-form">
+              <p>
+                Pista: el compañero que nunca
+                abandona a Riley.
+              </p>
+              <label for="second-password">
+                Segundo código
+              </label>
+              <input id="second-password"
+                     type="text"
+                     autocomplete="off">
+              <button type="submit">
+                RECUPERAR ARCHIVO FINAL
+              </button>
+            </form>
+
+            <p id="second-message"></p>
+
+            <div id="transmission" hidden>
+              <img src="assets/exploracion-exterior.png"
+                   alt="Exploración exterior del prototipo">
+              <h3>NO TODO ESTÁ PERDIDO</h3>
+              <p>
+                Mientras exista alguien por quien
+                luchar, todavía existe esperanza.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="section-heading">
+        <span class="eyebrow">07 / EVIDENCIA VISUAL</span>
+        <h2>Fragmentos del mundo</h2>
+        <p>
+          Capturas reales del prototipo
+          desarrollado en Godot.
+        </p>
+      </div>
+
+      <div class="gallery-filters">
+        <button data-filter="all" class="active">
+          Todas
+        </button>
+        <button data-filter="exploracion">
+          Exploración
+        </button>
+        <button data-filter="interfaz">
+          Interfaz
+        </button>
+        <button data-filter="narrativa">
+          Narrativa
+        </button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid">
+      </div>
+    </section>
+
+    <section id="anibal" class="memorial">
+      <div class="section-heading">
+        <span class="eyebrow">08 / UNA HUELLA REAL</span>
+        <h2>Para Aníbal</h2>
+        <p>La inspiración detrás de Canelo.</p>
+      </div>
+
+      <div class="memorial-photos">
+        <figure>
+          <img src="assets/anibal-1.jpg" alt="Aníbal">
+          <figcaption>Una compañía inolvidable.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/anibal-2.jpg" alt="Aníbal">
+          <figcaption>Una huella para siempre.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/canelo-origin.png"
+               alt="Arte conceptual de Canelo">
+          <figcaption>Su esencia vive en Canelo.</figcaption>
+        </figure>
+      </div>
+
+      <blockquote>
+        Gracias por inspirar a Canelo y recordarnos
+        que, incluso en los momentos más oscuros,
+        una compañía sincera puede convertirse
+        en nuestra mayor esperanza.
+        Tu huella forma parte de esta historia.
+      </blockquote>
+
+      <p>Con amor. ♡</p>
+    </section>
+
+    <section id="desarrollo" class="section dark-section">
+      <div class="section-heading">
+        <span class="eyebrow">09 / DETRÁS DEL PROYECTO</span>
+        <h2>Construyendo lo imposible</h2>
+        <p>
+          Una propuesta de diseño interactivo,
+          narrativa y desarrollo multimedia.
+        </p>
+      </div>
+
+      <div class="development-grid">
+        <article>
+          <h3>Prototipo desarrollado</h3>
+          <p>
+            Videojuego de supervivencia y exploración
+            en primera persona, desarrollado en Godot.
+            Incluye escenarios hospitalarios, diálogos,
+            personajes e interacción con objetos.
+          </p>
+          <img src="assets/habitacion-riley.png"
+               alt="Habitación de Riley en el prototipo">
+        </article>
+
+        <article>
+          <h3>Visión artística</h3>
+          <p>
+            Personajes con mayor expresividad,
+            compañeros inteligentes, escenarios
+            detallados, decisiones narrativas y
+            una ambientación cinematográfica.
+          </p>
+          <img src="assets/riley-origin.png"
+               alt="Diseño conceptual de Riley">
+        </article>
+
+        <article>
+          <h3>Limitaciones técnicas</h3>
+          <p>
+            Las capacidades del equipo, el tiempo
+            disponible y los recursos de producción
+            limitaron el nivel de detalle visual
+            y la implementación de algunas mecánicas.
+          </p>
+        </article>
+
+        <article>
+          <h3>Diseño interactivo</h3>
+          <p>
+            Esta experiencia web amplía el universo
+            mediante interfaces, narrativa interactiva,
+            exploración visual, retroalimentación
+            y participación del usuario.
+          </p>
+        </article>
+      </div>
+
+      <div class="accessibility-panel" id="accesibilidad">
+        <h3>Personaliza la experiencia</h3>
+
+        <label>
+          <input id="settings-sound" type="checkbox">
+          Sonido ambiental
+        </label>
+
+        <label>
+          <input id="settings-scares" type="checkbox">
+          Sustos opcionales
+        </label>
+
+        <label>
+          <input id="settings-motion" type="checkbox">
+          Reducir animaciones
+        </label>
+      </div>
+    </section>
+
+    <section class="ending">
+      <div>
+        <span class="eyebrow">FIN DE LA TRANSMISIÓN</span>
+        <h2>Esto apenas comienza.</h2>
+        <p>
+          El mundo cambió.
+          Lo que sentimos por quienes amamos, no.
+        </p>
+        <a href="#inicio" class="primary">
+          VOLVER AL PRINCIPIO
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <h3>LO QUE DESPERTÓ</h3>
+    <p>
+      Universidad Nacional Abierta y a Distancia
+      — UNAD
+    </p>
+    <p>
+      Ingeniería Multimedia · Diseño Interactivo · 2026
+    </p>
+    <small>
+      Proyecto académico de ficción.
+      Arte conceptual y prototipo multimedia.
+    </small>
+  </footer>
+
+  <dialog id="image-modal">
+    <button id="modal-close" aria-label="Cerrar">
+      ✕
+    </button>
+    <img id="modal-image" src="" alt="">
+    <h3 id="modal-title"></h3>
+    <p id="modal-description"></p>
+  </dialog>
+
+  <div id="scare-overlay" hidden>
+    <img src="assets/susto.png"
+         alt="Aparición ficticia de terror">
+    <button id="close-scare">Cerrar</button>
+  </div>
+
+</body>
+</html>
